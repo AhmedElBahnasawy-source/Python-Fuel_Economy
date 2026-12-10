@@ -110,6 +110,7 @@ print(df_08.shape)
 df_08.head()
 
 print(df_18.shape)
+
 df_18.head()
 
 df_08.info()
