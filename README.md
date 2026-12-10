@@ -26,6 +26,11 @@ A guided assignment covering data description, data cleaning, exploratory analys
 
 6. Submission Checklist
 
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
 # 1 About the Data 
 
 Both files come from the U.S. Environmental Protection Agency's (EPA) fuel economy testing program (the same data published at fueleconomy.gov). Each row describes one certified vehicle configuration — a specific make, model, engine, and drivetrain combination — along with how it performed on standardized fuel-economy and emissions tests.
