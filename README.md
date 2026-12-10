@@ -27,8 +27,11 @@ A guided assignment covering data description, data cleaning, exploratory analys
 6. Submission Checklist
 
 import pandas as pd
+
 import numpy as np
+
 import matplotlib.pyplot as plt
+
 import seaborn as sns
 
 # 1 About the Data 
@@ -98,6 +101,41 @@ Work through these eight steps in order, on both dataframes. After each step, re
 Load both CSVs into dataframes and inspect them: shape, column dtypes, missing values per column, duplicate rows, and the unique values in key categorical columns (Fuel, SmartWay, Sales Area / Cert Region).
 
 * Why: You can't plan a cleaning strategy until you know what's actually wrong — wrong dtypes, missing values, duplicates, or inconsistent categories. 
+
+df_08 = pd.read_csv
+
+df_18 = pd.read_csv
+
+print(df_08.shape)
+df_08.head()
+
+print(df_18.shape)
+df_18.head()
+
+df_08.info()
+
+df_18.info()
+
+df_08.isnull().sum()
+
+df_18.isnull().sum()
+
+df_08.duplicated().sum()
+
+df_18.duplicated().sum()
+
+df_08.dtypes
+
+df_18.dtypes
+
+print("2008 Fuel values:", df_08['Fuel'].unique())
+print("2018 Fuel values:", df_18['Fuel'].unique())
+print()
+print("2008 SmartWay values:", df_08['SmartWay'].unique())
+print("2018 SmartWay values:", df_18['SmartWay'].unique())
+print()
+print("2008 Sales Area values:", df_08['Sales Area'].unique())
+print("2018 Cert Region values:", df_18['Cert Region'].unique())
 
 # Step 2  Drop columns that don't help you compare years 
 
