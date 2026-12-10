@@ -176,3 +176,47 @@ After answering your 5 questions, write a short conclusion (roughly half a page)
 ● Notes any limitation in the data or your approach (e.g. only California-certified vehicles were kept, or a small sample size for a particular fuel type). 
 
 ● States one thing you'd want to investigate further with more data or more time. 
+
+# 5 Visualization Requirements 
+
+Your submission must include at least 3 visualizations made with matplotlib and/or seaborn, each one supporting at least one of your 5 analysis questions. 
+
+# Every visualization must have: 
+
+● A clear, descriptive title. 
+
+● Labeled axes with units where relevant (e.g. "Combined MPG", not just "cmb_mpg"). 
+
+● A chart type that fits the data — don't use a line chart for unordered categories, or a pie chart for more than a handful of slices. 
+
+● A one- or two-sentence caption underneath explaining what it shows. 
+
+# Chart types to consider 
+
+# Chart type | Good for 
+
+Bar chart | Comparing an average or count across categories, e.g. average combined MPG by year, or by fuel type.
+
+Histogram | Showing the distribution of a single numeric column, e.g. how greenhouse gas scores are spread out. 
+
+Scatter plot | Showing the relationship between two numeric columns, e.g. displacement vs. combined MPG. 
+
+Box plot | Comparing the spread of a numeric column across several categories, e.g. MPG by vehicle class.
+
+Count plot | Showing how many vehicles fall into each category, e.g. number of vehicles per fuel type per year. 
+
+* TIP At least one of your 3 visualizations should directly compare 2008 to 2018 — that comparison is the core purpose of this dataset. 
+
+# 6 Submission Checklist 
+
+● Both dataframes are cleaned: matching column names, no missing values, no duplicates, correct dtypes. 
+
+● Combined-fuel rows have been split so each row represents a single fuel configuration. 
+
+● 5 original analysis questions are written out, each with supporting code and/or numbers. 
+
+● At least 3 visualizations are included, each titled, labeled, and captioned. 
+
+● A written conclusion summarizes key findings and at least one limitation. 
+
+● The notebook runs top to bottom without errors.
