@@ -82,6 +82,8 @@ Stnd Description | Plain-text description of the emission standard.
 
 Comb CO2 | Combined CO2 emissions in grams per mile.
 
+* TIP Column names in the raw files use spaces and mixed capitalization (e.g. "Air Pollution Score"). You'll standardize these to lowercase, underscore-separated names (e.g. air_pollution_score) in Section 3 so both files can be combined and referenced consistently in code.
+
 # 3 Data Cleaning Guide 
 
 Work through these eight steps in order, on both dataframes. After each step, re-check .shape, .info(), and .head() so you can see exactly what changed. Don't skip ahead — later steps assume earlier ones are done. 
@@ -140,23 +142,37 @@ After splitting, re-convert the affected columns to numeric types (the split val
 Using your two cleaned dataframes, write 5 original analysis questions and answer each one using code, numbers, and/or plots. These should be your own questions — not simply restating a column definition. 
 
 # A good analysis question usually: 
+
 ● Compares something — between 2008 and 2018, between fuel types, between vehicle classes, etc. 
+
 ● Can actually be answered with the columns you have (don't ask about data that isn't there). 
+
 ● Has a clear metric attached (an average, a count, a percentage, a correlation) rather than a vague impression. 
+
 ● Is specific enough that someone else could reproduce your answer from your code. 
 
 # Themes you might draw your 5 questions from These are starting points to help you form your own questions — not the questions themselves: 
+
 ■ Fuel economy over time — how city, highway, or combined MPG shifted from 2008 to 2018, overall or within a specific vehicle class. 
+
 ■ Emissions and environmental scores — how greenhouse gas or air pollution scores changed, or how they relate to engine size/cylinder count. 
+
 ■ Engine characteristics — the relationship between displacement, cylinder count, and fuel economy or emissions. 
+
 ■ Fuel type differences — how gasoline, diesel, hybrid, or alternative-fuel vehicles compare on any metric above. 
+
 ■ SmartWay certification — what share of vehicles are SmartWay-certified in each year, and whether certified vehicles perform differently. 
+
 ■ Vehicle class trends — which vehicle classes (SUV, sedan, pickup, etc.) improved the most or least. 
 
 *TIP Don't force all 5 questions into one theme. A stronger submission usually pulls from at least 3-4 different themes above. 
 
 # Conclusion 
+
 After answering your 5 questions, write a short conclusion (roughly half a page) that: 
+
 ● Summarizes the 2-3 most important findings across your questions, in plain language. 
+
 ● Notes any limitation in the data or your approach (e.g. only California-certified vehicles were kept, or a small sample size for a particular fuel type). 
+
 ● States one thing you'd want to investigate further with more data or more time. 
