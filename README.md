@@ -519,6 +519,28 @@ plt.show()
 
 # Count plot | Showing how many vehicles fall into each category, e.g. number of vehicles per fuel type per year. 
 
+fig, ax = plt.subplots()
+
+smartway_share.plot(kind='bar', color=['#4C72B0', '#DD8452'], ax=ax)
+
+ax.set_title('Share of SmartWay-Certified Vehicles: 2008 vs. 2018')
+
+ax.set_xlabel('Model Year')
+
+ax.set_ylabel('% of Vehicles SmartWay-Certified')
+
+ax.set_xticklabels(['2008', '2018'], rotation=0)
+
+for i, v in enumerate(smartway_share):
+
+    ax.text(i, v + 0.5, f"{v:.1f}%", ha='center')
+    
+plt.tight_layout()
+
+plt.savefig('viz5_smartway_share.png', dpi=120)
+
+plt.show()
+
 * TIP At least one of your 3 visualizations should directly compare 2008 to 2018 — that comparison is the core purpose of this dataset. 
 
 # 6 Submission Checklist 
