@@ -107,6 +107,7 @@ df_08 = pd.read_csv
 df_18 = pd.read_csv
 
 print(df_08.shape)
+
 df_08.head()
 
 print(df_18.shape)
@@ -130,12 +131,19 @@ df_08.dtypes
 df_18.dtypes
 
 print("2008 Fuel values:", df_08['Fuel'].unique())
+
 print("2018 Fuel values:", df_18['Fuel'].unique())
+
 print()
+
 print("2008 SmartWay values:", df_08['SmartWay'].unique())
+
 print("2018 SmartWay values:", df_18['SmartWay'].unique())
+
 print()
+
 print("2008 Sales Area values:", df_08['Sales Area'].unique())
+
 print("2018 Cert Region values:", df_18['Cert Region'].unique())
 
 # Step 2  Drop columns that don't help you compare years 
