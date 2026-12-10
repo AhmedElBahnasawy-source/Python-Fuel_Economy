@@ -81,3 +81,82 @@ Cert Region | Region the vehicle is certified to be sold in (CA or FA) — equiv
 Stnd Description | Plain-text description of the emission standard.
 
 Comb CO2 | Combined CO2 emissions in grams per mile.
+
+# 3 Data Cleaning Guide 
+
+Work through these eight steps in order, on both dataframes. After each step, re-check .shape, .info(), and .head() so you can see exactly what changed. Don't skip ahead — later steps assume earlier ones are done. 
+
+# Step 1  Assess before you touch anything 
+
+Load both CSVs into dataframes and inspect them: shape, column dtypes, missing values per column, duplicate rows, and the unique values in key categorical columns (Fuel, SmartWay, Sales Area / Cert Region).
+
+* Why: You can't plan a cleaning strategy until you know what's actually wrong — wrong dtypes, missing values, duplicates, or inconsistent categories. 
+
+# Step 2  Drop columns that don't help you compare years 
+
+Some columns exist in only one file and aren't needed for a year-over-year comparison (e.g. Stnd, Underhood ID in both; FE Calc Appr, Unadj Cmb MPG in 2008 only; Stnd Description, Comb CO2 in 2018 only). Drop these from each dataframe. 
+
+* Why: Fewer, more relevant columns make the two datasets easier to align and compare. 
+
+# Step 3  Standardize column names 
+
+Rename "Sales Area" to "Cert Region" in the 2008 data so both files use the same name for the same concept. Then reformat every column name: strip extra whitespace, convert to lowercase, and replace spaces with underscores. 
+
+* Why: Consistent, code-friendly column names let you write logic once and apply it to both dataframes. 
+
+# Step 4  Pick one certification region and drop the column 
+
+Filter both dataframes down to rows where cert_region == 'CA', then drop the cert_region column entirely. 
+
+* Why: California applies stricter emissions standards, so its records include every vehicle sold nationally plus some California-only models — using one region avoids counting the same vehicle twice under two different standards. 
+
+# Step 5  Handle missing values and duplicate rows 
+
+Drop rows containing missing values, then drop exact duplicate rows, in both dataframes. Confirm with isnull().sum() and duplicated().sum() that both are now zero. 
+
+*Why: Missing or duplicated records would distort averages, counts, and any comparison you make later. 
+
+# Step 6  Fix data types 
+
+Several numeric-looking columns are actually stored as text. Convert air_pollution_score and greenhouse_gas_score to numeric types. For cyl, the 2008 file stores values like "(6 cyl)" as text — extract just the digits before converting to an integer. 
+
+* Why: Text-typed numbers can't be averaged, sorted numerically, or plotted correctly until they're converted. 
+
+# Step 7  Split combined-fuel rows in two 
+
+Look for rows where fuel contains a slash, like "ethanol/gas". These vehicles were tested on two fuels, so several columns (fuel, city_mpg, hwy_mpg, cmb_mpg, air_pollution_score, greenhouse_gas_score) actually hold two slash-separated values in one cell, e.g. "19/15". Split each such row into two separate rows — one using the value before the slash, one using the value after — then remove 
+the original combined rows and add the split ones back in. 
+
+*Why: One row should represent one fuel configuration. Leaving slash-separated values in place would make those cells impossible to analyze numerically. 
+
+# Step 8  Re-check everything 
+
+After splitting, re-convert the affected columns to numeric types (the split values are still text), then confirm the two dataframes have matching dtypes column-by-column, no missing values, and no duplicates. 
+
+* Why: A quick final check catches anything the earlier steps missed before you move on to analysis. 
+
+# 4 Your Task: Analysis Questions & Conclusion 
+
+Using your two cleaned dataframes, write 5 original analysis questions and answer each one using code, numbers, and/or plots. These should be your own questions — not simply restating a column definition. 
+
+# A good analysis question usually: 
+● Compares something — between 2008 and 2018, between fuel types, between vehicle classes, etc. 
+● Can actually be answered with the columns you have (don't ask about data that isn't there). 
+● Has a clear metric attached (an average, a count, a percentage, a correlation) rather than a vague impression. 
+● Is specific enough that someone else could reproduce your answer from your code. 
+
+# Themes you might draw your 5 questions from These are starting points to help you form your own questions — not the questions themselves: 
+■ Fuel economy over time — how city, highway, or combined MPG shifted from 2008 to 2018, overall or within a specific vehicle class. 
+■ Emissions and environmental scores — how greenhouse gas or air pollution scores changed, or how they relate to engine size/cylinder count. 
+■ Engine characteristics — the relationship between displacement, cylinder count, and fuel economy or emissions. 
+■ Fuel type differences — how gasoline, diesel, hybrid, or alternative-fuel vehicles compare on any metric above. 
+■ SmartWay certification — what share of vehicles are SmartWay-certified in each year, and whether certified vehicles perform differently. 
+■ Vehicle class trends — which vehicle classes (SUV, sedan, pickup, etc.) improved the most or least. 
+
+*TIP Don't force all 5 questions into one theme. A stronger submission usually pulls from at least 3-4 different themes above. 
+
+# Conclusion 
+After answering your 5 questions, write a short conclusion (roughly half a page) that: 
+● Summarizes the 2-3 most important findings across your questions, in plain language. 
+● Notes any limitation in the data or your approach (e.g. only California-certified vehicles were kept, or a small sample size for a particular fuel type). 
+● States one thing you'd want to investigate further with more data or more time. 
